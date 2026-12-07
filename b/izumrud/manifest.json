@@ -3,7 +3,7 @@
   "publicSlug": "izumrud",
   "url": "./",
   "title": "Изумруд",
-  "pageCount": 13,
+  "pageCount": 14,
   "page": {
     "width": 1697,
     "height": 2400
@@ -15,7 +15,7 @@
       "normal": "./pages/normal/page-1.jpg",
       "large": "./pages/large/page-1.jpg",
       "id": "page-1",
-      "background": "#ffffff",
+      "background": "#061711",
       "elements": []
     },
     {
@@ -125,11 +125,20 @@
       "id": "page-13",
       "background": "#ffffff",
       "elements": []
+    },
+    {
+      "index": 14,
+      "thumb": "./pages/thumb/page-14.jpg",
+      "normal": "./pages/normal/page-14.jpg",
+      "large": "./pages/large/page-14.jpg",
+      "id": "page-14",
+      "background": "#ffffff",
+      "elements": []
     }
   ],
   "pdfUrl": null,
   "createdAt": 1796633682000,
-  "updatedAt": 1796633682000,
+  "updatedAt": 1796634417422,
   "published": true,
   "toc": [],
   "settings": {

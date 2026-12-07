@@ -7,7 +7,7 @@ const STATIC = document.body.dataset.static !== undefined
 const ROOT = document.body.dataset.root || ''
 const MANIFEST_URL = document.body.dataset.manifest
 
-const IS_MOBILE = () => Math.min(innerWidth, innerHeight) < 820 || matchMedia('(pointer: coarse)').matches
+const IS_MOBILE = () => innerWidth < 780 || (matchMedia('(hover: none) and (pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches)
 
 const S = {
 	mf: null,
@@ -624,7 +624,14 @@ function layout() {
 	const vw = stage.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
 	const vh = stage.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom)
 	const mode = S.mf.settings.singlePageMode
-	S.single = mode === 'always' || (mode !== 'never' && (innerWidth < 780 || matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints > 0 && Math.min(innerWidth, innerHeight) < 900)))
+	S.single = mode === 'always' || (mode !== 'never' && IS_MOBILE())
+	const singleBtn = $('[data-act="single"]')
+	if (singleBtn) {
+		singleBtn.classList.toggle('active', !S.single)
+		singleBtn.setAttribute('aria-pressed', String(!S.single))
+		singleBtn.title = S.single ? 'Две страницы' : 'Одна страница'
+		singleBtn.setAttribute('aria-label', singleBtn.title)
+	}
 	S.spread = S.single ? S.currentPage - 1 : Math.floor(S.currentPage / 2)
 	const ratio = S.mf.page.height / S.mf.page.width
 	const cols = S.single ? 1 : 2
